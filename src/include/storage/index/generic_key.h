@@ -78,7 +78,9 @@ class GenericKey {
 };
 
 /**
- * Function object returns true if lhs < rhs, used for trees
+ * Compares keys in schema column order. The first unequal column determines
+ * the result: -1 if lhs is smaller or 1 if lhs is larger. Returns 0 if no
+ * column distinguishes the keys.
  */
 template <size_t KeySize>
 class GenericComparator {
