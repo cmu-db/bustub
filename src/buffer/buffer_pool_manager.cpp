@@ -264,6 +264,8 @@ auto BufferPoolManager::ReadPage(page_id_t page_id, AccessType access_type) -> R
 /**
  * @brief Flushes a page's data out to disk unsafely.
  *
+ * Flushing does not evict the page from the buffer pool.
+ *
  * This function will write out a page's data to disk if it has been modified. If the given page is not in memory, this
  * function will return `false`.
  *
@@ -284,6 +286,8 @@ auto BufferPoolManager::FlushPageUnsafe(page_id_t page_id) -> bool { UNIMPLEMENT
 
 /**
  * @brief Flushes a page's data out to disk safely.
+ *
+ * Flushing does not evict the page from the buffer pool.
  *
  * This function will write out a page's data to disk if it has been modified. If the given page is not in memory, this
  * function will return `false`.
